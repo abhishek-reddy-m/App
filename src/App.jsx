@@ -6,6 +6,7 @@ import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [name, setName] = useState('Friend')
 
   return (
     <>
@@ -20,6 +21,17 @@ function App() {
           <p>
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
+        </div>
+        <div className="welcome-box">
+          <label htmlFor="name">Enter your name:</label>
+          <input
+            id="name"
+            type="text"
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            placeholder="Friend"
+          />
+          <p>Hello, {name}! Welcome to your React + Vite app.</p>
         </div>
         <button
           className="counter"
